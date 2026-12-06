@@ -16,7 +16,7 @@ public class LoginPage extends BasePage {
     public LoginPage open() { Selenide.open(Settings.appUrl()); return this; }
 
     public DocumentsPage login(String username, String password) {
-        // Use WebDriver directly so AllureSelenide does not record credential values as setValue steps.
+        // Вводим данные напрямую через WebDriver, чтобы секреты не попадали в отчет Allure как шаги setValue.
         $(USERNAME).shouldBe(visible);
         WebDriverRunner.getWebDriver().findElement(By.cssSelector(USERNAME)).sendKeys(username);
         $(PASSWORD).shouldBe(visible);

@@ -15,7 +15,8 @@ public class ResponseWaiter {
         Awaitility.await("final response for query " + queryId)
                 .pollDelay(java.time.Duration.ZERO).pollInterval(Settings.pollInterval()).atMost(Settings.pollTimeout())
                 .until(() -> {
-                    SoapResult result=new SoapClient().poll(queryId); latest.set(result);
+                    SoapResult result=new SoapClient().poll(queryId);
+                    latest.set(result);
                     String status=normalizeStatus(result.attribute("INNMatchResults","objectStatus"));
                     String statusName=result.attribute("INNMatchResults","statusName").trim();
                     LOG.info("Request " + queryId + " status=" + status + ", statusName=" + statusName);
