@@ -9,7 +9,7 @@ import ru.idsys.inncheck.model.Customer;
 import java.util.UUID;
 import java.util.logging.Logger;
 
-/** Minimal document/literal SOAP client with WS-Security UsernameToken PasswordText. */
+/** Минималистичный SOAP-клиент (стиль document/literal) с аутентификацией WS-Security (UsernameToken / PasswordText). */
 public class SoapClient {
     private static final Logger LOG=Logger.getLogger(SoapClient.class.getName());
     private static final String SOAP="http://schemas.xmlsoap.org/soap/envelope/";

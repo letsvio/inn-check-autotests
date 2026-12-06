@@ -5,7 +5,7 @@ import java.io.InputStream;
 import java.time.Duration;
 import java.util.Properties;
 
-/** Environment variables override JVM properties, which override config.properties. */
+/** Приоритет конфигурации: переменные окружения -> свойства JVM -> файл config.properties. */
 public final class Settings {
     private static final Properties FILE = new Properties();
     static {

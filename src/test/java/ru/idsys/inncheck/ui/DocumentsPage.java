@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
-/** Locators confirmed against the bank_client demo stand. */
+/** Локаторы формы, проверенные на демо-стенде bank_client. */
 public class DocumentsPage extends BasePage {
     public static final String CREATE_BUTTON = "[id^='BTN-FRAME-INSERT']";
     public static final String FILTER_INN = "[id='[LIKE]PERSON_INN']";

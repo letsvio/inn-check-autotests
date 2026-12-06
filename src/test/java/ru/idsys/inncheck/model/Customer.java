@@ -3,7 +3,7 @@ package ru.idsys.inncheck.model;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Input payload for the INN_MATCH scenario. */
+/** Входные данные для сценария INN_MATCH. */
 public class Customer {
     private final String surname, firstName, patronymic, inn, documentType, series, number, issuer, departmentCode, issued;
     public Customer(String surname, String firstName, String patronymic, String inn, String documentType,

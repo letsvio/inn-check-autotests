@@ -7,7 +7,7 @@ import static com.codeborne.selenide.Selenide.$;
 import org.openqa.selenium.By;
 import ru.idsys.inncheck.config.Settings;
 
-/** Locators confirmed against the bank_client demo stand. */
+/** Локаторы формы, проверенные на демо-стенде bank_client. */
 public class LoginPage extends BasePage {
     public static final String USERNAME = "#LOGIN-USERNAME";
     public static final String PASSWORD = "#LOGIN-PASSWORD";

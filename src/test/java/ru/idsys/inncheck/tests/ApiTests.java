@@ -15,7 +15,7 @@ import java.util.Locale;
 import static org.junit.jupiter.api.Assertions.*;
 
 @Epic("Проверка соответствия ИНН ФЛ")
-@Feature("SOAP API")
+@Feature("Проверка соответствия ИНН ФЛ установочным данным ФЛ")
 @TestMethodOrder(MethodOrderer.DisplayName.class)
 class ApiTests {
     private final SoapClient client = new SoapClient();
@@ -93,7 +93,7 @@ class ApiTests {
                 || body.contains("security token") || body.contains("invalid username")
                 || body.contains("invalid password") || body.contains("not authorized")
                 || body.contains("unauthorized");
-        // The demo stand maps invalid WS-Security credentials to this exact Firebird login fault.
+        // При неверных кредах WS-Security демо-стенд возвращает ровно эту ошибку авторизации Firebird.
         boolean rejectedDatabaseLogin = body.contains("your user name and password are not defined")
                 && body.contains("sqlstate:28000");
         return response.isFault() && (authenticationFailure || rejectedDatabaseLogin);

@@ -7,7 +7,7 @@ import java.time.format.DateTimeFormatter;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
-/** Form locators confirmed against the bank_client demo stand. */
+/** Локаторы формы, проверенные на демо-стенде bank_client. */
 public class DocumentFormPage extends BasePage {
     public static final String INN = "#PERSON_INN";
     public static final String LAST_NAME = "#LAST_NAME";
@@ -50,7 +50,7 @@ public class DocumentFormPage extends BasePage {
     }
 
     private String uiDocumentType(String type) {
-        // SOAP payload uses code 21; the demo form displays the corresponding Russian label.
+        // В SOAP-запросе передается код 21; форма на демо-стенде отображает соответствующее название на русском языке.
         return "21".equals(type) ? "ПасРФ" : type;
     }
 
@@ -77,7 +77,7 @@ public class DocumentFormPage extends BasePage {
 
     public DocumentsPage saveAndClose() {
         save();
-        // A successful save switches the Vaadin form to read-only mode and enables Edit.
+        // После успешного сохранения Vaadin-форма переходит в режим чтения, а кнопка Edit становится активной.
         $(EDIT_BUTTON).shouldBe(visible);
         return close();
     }

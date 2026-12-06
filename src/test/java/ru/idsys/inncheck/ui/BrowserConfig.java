@@ -24,7 +24,7 @@ public final class BrowserConfig {
         chromeOptions.setAcceptInsecureCerts(true);
         Configuration.browserCapabilities = chromeOptions;
         Configuration.timeout=Settings.selenideTimeoutMs();
-        // Failure artifacts are attached by Hooks after sensitive login fields have been redacted.
+        // Hooks прикрепляет артефакты при падении теста уже после скрытия чувствительных полей логина/пароля.
         Configuration.screenshots=false;
         Configuration.savePageSource=false;
         addListener("AllureSelenide",new AllureSelenide().screenshots(false).savePageSource(false));
